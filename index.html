@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Sales Team Lead – Playbook</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #6b46c1;
+    --brand-light: #ede9fe;
+    --brand-dark: #553c9a;
+    --accent: #ec4899;
+    --bg: #f9fafb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --good: #10b981;
+    --good-light: #d1fae5;
+    --warn: #f59e0b;
+    --warn-light: #fef3c7;
+    --bad: #ef4444;
+    --bad-light: #fee2e2;
+    --info: #3b82f6;
+    --info-light: #dbeafe;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
+    color: white;
+    padding: 40px 24px 32px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+  .header h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    font-size: 1.05rem;
+    opacity: 0.92;
+    font-weight: 400;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-top: 14px;
+    font-weight: 500;
+  }
+
+  /* TAB NAV */
+  .tab-nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .tab-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    padding: 0 12px;
+    gap: 4px;
+  }
+  .tab {
+    padding: 14px 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .tab:hover {
+    color: var(--brand);
+    background: var(--brand-light);
+  }
+  .tab.active {
+    color: var(--brand);
+    border-bottom-color: var(--brand);
+    font-weight: 600;
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADERS */
+  h2.section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 32px 0 16px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  h2.section-title:first-child { margin-top: 0; }
+
+  h3.subsection {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 28px 0 14px;
+    color: var(--text);
+  }
+
+  /* QUICK SUMMARY CARD */
+  .quick-summary {
+    background: var(--brand-light);
+    border-left: 4px solid var(--brand);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+  }
+  .quick-summary h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .quick-summary ul {
+    list-style: none;
+    padding: 0;
+  }
+  .quick-summary li {
+    padding: 4px 0 4px 22px;
+    position: relative;
+    font-size: 0.95rem;
+  }
+  .quick-summary li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .quick-summary li strong { color: var(--brand-dark); }
+
+  /* GRID OF CARDS */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0 28px;
+  }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .card-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  .card-meta {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--brand-light);
+    color: var(--brand-dark);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 10px;
+  }
+
+  /* CORE AREA CARDS (overview) */
+  .core-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--brand);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .core-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .core-card[data-color="pipeline"] { border-left-color: #3b82f6; }
+  .core-card[data-color="execution"] { border-left-color: #8b5cf6; }
+  .core-card[data-color="coaching"]  { border-left-color: #10b981; }
+  .core-card[data-color="culture"]   { border-left-color: #ec4899; }
+  .core-card[data-color="forecast"]  { border-left-color: #f59e0b; }
+  .core-card[data-color="process"]   { border-left-color: #06b6d4; }
+  .core-card .core-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .core-card .core-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .core-card .core-purpose {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .core-card .core-focus {
+    font-size: 0.82rem;
+    color: var(--text);
+    background: var(--bg);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .core-card .core-focus strong {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* RESPONSIBILITY CARDS */
+  .resp-list {
+    display: grid;
+    gap: 12px;
+    margin: 16px 0 24px;
+  }
+  .resp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    align-items: start;
+    transition: all 0.15s;
+  }
+  .resp-card:hover { border-color: var(--brand); box-shadow: var(--shadow); }
+  .resp-card .resp-name {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .resp-card .resp-name .num {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    text-align: center;
+    background: var(--brand-light);
+    color: var(--brand);
+    border-radius: 50%;
+    font-size: 0.78rem;
+    margin-right: 8px;
+    font-weight: 700;
+  }
+  .resp-card .resp-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 600px) {
+    .resp-card {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  /* CADENCE / ACTION ITEM CARDS */
+  .cadence-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all 0.15s;
+  }
+  .cadence-card:hover { border-color: var(--brand); box-shadow: var(--shadow); }
+  .cadence-card .cad-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    background: var(--brand-light);
+  }
+  .cadence-card[data-cad="daily"] .cad-icon  { background: #dbeafe; }
+  .cadence-card[data-cad="weekly"] .cad-icon { background: #d1fae5; }
+  .cadence-card[data-cad="monthly"] .cad-icon { background: #fef3c7; }
+  .cadence-card .cad-content { flex: 1; }
+  .cadence-card .cad-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .cadence-card .cad-purpose {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* CADENCE STATS BAR */
+  .cadence-summary {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .cad-stat {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    border-radius: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .cad-stat .num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--brand);
+    line-height: 1;
+  }
+  .cad-stat .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .cad-stat .sub {
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-top: 6px;
+  }
+
+  /* TIPS / CALLOUTS */
+  .callout {
+    background: var(--info-light);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-left: 4px solid var(--info);
+  }
+  .callout .callout-title {
+    font-weight: 700;
+    color: var(--info);
+    margin-bottom: 6px;
+  }
+  .callout.warn { background: var(--warn-light); border-left-color: var(--warn); }
+  .callout.warn .callout-title { color: #b45309; }
+  .callout.good { background: var(--good-light); border-left-color: var(--good); }
+  .callout.good .callout-title { color: #047857; }
+
+  /* TWO COLUMN COMPARISON */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0 24px;
+  }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-card {
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .compare-card.do { background: var(--good-light); border-color: #a7f3d0; }
+  .compare-card.dont { background: var(--bad-light); border-color: #fecaca; }
+  .compare-card h4 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .compare-card.do h4 { color: #047857; }
+  .compare-card.dont h4 { color: #b91c1c; }
+  .compare-card ul { list-style: none; padding: 0; }
+  .compare-card li {
+    padding: 4px 0 4px 24px;
+    position: relative;
+    font-size: 0.93rem;
+  }
+  .compare-card.do li::before { content: "✓"; position: absolute; left: 4px; color: #047857; font-weight: 700; }
+  .compare-card.dont li::before { content: "✗"; position: absolute; left: 4px; color: #b91c1c; font-weight: 700; }
+
+  /* STEP FLOW */
+  .flow {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .flow-step {
+    flex: 1;
+    min-width: 140px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .flow-step .step-num {
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin: 0 auto 8px;
+  }
+  .flow-step .step-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .flow-step .step-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+  .flow-step .step-desc { font-size: 0.82rem; color: var(--text-muted); }
+  .flow-arrow {
+    align-self: center;
+    color: var(--brand);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+  @media (max-width: 700px) {
+    .flow-arrow { transform: rotate(90deg); }
+  }
+
+  /* PRINT */
+  @media print {
+    .tab-nav { display: none; }
+    .panel { display: block !important; page-break-after: always; }
+    body { background: white; }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <h1>🎯 Sales Team Lead – Playbook</h1>
+  <p>High-level priorities, responsibilities, and action items for sales team leadership</p>
+  <div class="brand-badge">📘 Quick reference for daily, weekly, and monthly execution</div>
+</header>
+
+<nav class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="tab active" data-tab="overview">📋 Overview</button>
+    <button class="tab" data-tab="pipeline">🚀 Pipeline</button>
+    <button class="tab" data-tab="execution">🎯 Execution</button>
+    <button class="tab" data-tab="coaching">🧠 Coaching</button>
+    <button class="tab" data-tab="culture">🏆 Culture</button>
+    <button class="tab" data-tab="forecasting">📊 Forecasting</button>
+    <button class="tab" data-tab="process">⚙️ Process & Ops</button>
+    <button class="tab" data-tab="daily">☀️ Daily</button>
+    <button class="tab" data-tab="weekly">📅 Weekly</button>
+    <button class="tab" data-tab="monthly">🗓️ Monthly</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ========== OVERVIEW ========== -->
+  <section class="panel active" id="overview">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>The Team Lead role centers on <strong>six core areas</strong> that drive consistent rep performance and predictable revenue</li>
+        <li>Use the <strong>Daily / Weekly / Monthly</strong> cadence tabs to operationalize these priorities</li>
+        <li>Spend time inspecting pipeline, coaching reps, and reinforcing standards <strong>every single day</strong></li>
+        <li>Forecasting and process discipline aren't optional — they are the foundation of scalability</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">🎯 The 6 Core Areas of Team Lead Responsibility</h2>
+    <div class="grid grid-2">
+      <div class="core-card" data-color="pipeline">
+        <span class="core-icon">🚀</span>
+        <div class="core-title">Protect and Grow Pipeline</div>
+        <div class="core-purpose">Maintain consistent opportunity generation</div>
+        <div class="core-focus"><strong>Key Focus</strong>Pipeline coverage, prospecting, follow-up</div>
+      </div>
+      <div class="core-card" data-color="execution">
+        <span class="core-icon">🎯</span>
+        <div class="core-title">Drive Consistent Sales Execution</div>
+        <div class="core-purpose">Ensure disciplined execution of the sales process</div>
+        <div class="core-focus"><strong>Key Focus</strong>Discovery, qualification, CRM hygiene</div>
+      </div>
+      <div class="core-card" data-color="coaching">
+        <span class="core-icon">🧠</span>
+        <div class="core-title">Coach and Develop Reps</div>
+        <div class="core-purpose">Improve rep capability and independence</div>
+        <div class="core-focus"><strong>Key Focus</strong>Coaching, call reviews, development</div>
+      </div>
+      <div class="core-card" data-color="culture">
+        <span class="core-icon">🏆</span>
+        <div class="core-title">Build High Accountability Culture</div>
+        <div class="core-purpose">Create ownership and urgency</div>
+        <div class="core-focus"><strong>Key Focus</strong>Standards, visibility, accountability</div>
+      </div>
+      <div class="core-card" data-color="forecast">
+        <span class="core-icon">📊</span>
+        <div class="core-title">Forecasting and Strategic Visibility</div>
+        <div class="core-purpose">Improve predictability and executive communication</div>
+        <div class="core-focus"><strong>Key Focus</strong>Forecasting, trends, risks</div>
+      </div>
+      <div class="core-card" data-color="process">
+        <span class="core-icon">⚙️</span>
+        <div class="core-title">Process Discipline &amp; Operational Excellence</div>
+        <div class="core-purpose">Reduce friction and improve scalability</div>
+        <div class="core-focus"><strong>Key Focus</strong>CRM, workflows, SOPs</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 Mindset Reminder</div>
+      Your job is to <strong>multiply the output of your team</strong>, not to be the top performer. Every minute spent coaching, removing friction, or sharpening process is leverage you create across every rep, every deal, every quarter.
+    </div>
+
+    <h2 class="section-title">📐 How to Use This Playbook</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <div class="card-title">Start with Overview</div>
+        <div class="card-desc">Anchor on the six core areas. Everything else maps back to one of them.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔍</span>
+        <div class="card-title">Drill into a Domain</div>
+        <div class="card-desc">Each tab covers responsibilities and what "good" looks like in that area.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">⏱️</span>
+        <div class="card-title">Run the Cadence</div>
+        <div class="card-desc">Daily / Weekly / Monthly tabs are your operational rhythm. Live there.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PIPELINE ========== -->
+  <section class="panel" id="pipeline">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Pipeline is the <strong>leading indicator</strong> of every other metric — protect it ruthlessly</li>
+        <li>Inspect pipeline <strong>health daily</strong>; intervene the moment coverage slips</li>
+        <li>Stalled deals quietly kill quarters — surface them early and force movement</li>
+        <li>Set and enforce minimum <strong>follow-up standards</strong> across the team</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">🚀 Protect and Grow Pipeline</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Maintain consistent opportunity generation across the team.</p>
+
+    <div class="resp-list">
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">1</span>Pipeline Coverage</div>
+        <div class="resp-desc">Ensure sufficient pipeline exists to hit targets. Inspect coverage by rep, by stage, and by close-month. Intervene when any rep falls below the coverage ratio for the period.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">2</span>Outbound Activity</div>
+        <div class="resp-desc">Maintain prospecting and activity discipline. Track call/email volume, sequence enrollments, and connect rates. Don't let activity drop just because the funnel is full today.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">3</span>Deal Progression</div>
+        <div class="resp-desc">Prevent stalled opportunities and improve urgency. Inspect deals with no activity in 7+ days. Coach reps to drive next steps and time-bound commitments.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">4</span>Follow-up Standards</div>
+        <div class="resp-desc">Ensure fast and persistent follow-up. Set clear SLAs (e.g., respond within 1 business hour, minimum 5 attempts per lead) and audit adherence weekly.</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">⚠️ Watch Out</div>
+      Reps will often optimize for "deals they like" instead of "deals they should work." Your job is to inspect the whole pipeline — including the deals reps don't want to talk about — and force progress or disqualification.
+    </div>
+  </section>
+
+  <!-- ========== EXECUTION ========== -->
+  <section class="panel" id="execution">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Consistent execution beats hero deals — design for repeatability</li>
+        <li>Listen to calls regularly; <strong>discovery quality</strong> is the #1 predictor of close rate</li>
+        <li>Hold the line on qualification — bad-fit deals waste capacity</li>
+        <li>If it isn't in CRM, it didn't happen</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">🎯 Drive Consistent Sales Execution</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Ensure disciplined execution of the sales process across every rep and every deal.</p>
+
+    <div class="resp-list">
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">1</span>Discovery Quality</div>
+        <div class="resp-desc">Ensure reps uncover business pain effectively. Review call recordings, score discovery against a rubric, and coach toward problem-first conversations that quantify impact.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">2</span>Qualification</div>
+        <div class="resp-desc">Maintain qualification discipline. Reinforce a shared qualification framework. Push back on deals lacking decision-maker access, urgency, or clear pain.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">3</span>Objection Handling</div>
+        <div class="resp-desc">Improve response quality to objections. Build a living objection-response library. Role-play the top 5 objections weekly until responses are reflexive.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">4</span>Process Adherence</div>
+        <div class="resp-desc">Ensure reps follow defined sales process. Audit stage gates, required fields, and next-step discipline. The process exists to make every rep predictable, not just your top performer.</div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="compare-card do">
+        <h4>What good execution looks like</h4>
+        <ul>
+          <li>Every deal has a clear, time-bound next step</li>
+          <li>Reps quantify pain with numbers, not adjectives</li>
+          <li>Stage transitions are earned, not assumed</li>
+          <li>Notes are captured the same day</li>
+        </ul>
+      </div>
+      <div class="compare-card dont">
+        <h4>Warning signs</h4>
+        <ul>
+          <li>"Following up next week" with no commitment</li>
+          <li>Demos booked without confirmed pain</li>
+          <li>Deals sliding repeatedly with no new info</li>
+          <li>Generic, copy-paste discovery notes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COACHING ========== -->
+  <section class="panel" id="coaching">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Coaching is the <strong>highest-leverage</strong> activity you do — block time for it weekly</li>
+        <li>Use call reviews to coach <strong>specific behaviors</strong>, not vague advice</li>
+        <li>Every rep should have a <strong>written, measurable</strong> development plan</li>
+        <li>Coach the deal <em>and</em> the rep — they are different conversations</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">🧠 Coach and Develop Reps</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Improve rep capability and independence over time.</p>
+
+    <div class="resp-list">
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">1</span>Call Coaching</div>
+        <div class="resp-desc">Review and improve live selling conversations. Listen to a minimum of 1–2 calls per rep per week, with structured feedback tied to a coaching framework.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">2</span>Skill Development</div>
+        <div class="resp-desc">Improve strategic selling competencies. Identify each rep's #1 skill gap and design deliberate practice — role-plays, shadowing, micro-trainings — until it's resolved.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">3</span>Deal Coaching</div>
+        <div class="resp-desc">Guide reps through important opportunities. For top deals, get into the specifics: champion, decision-makers, next steps, risks. Don't just inspect — strategize.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">4</span>Growth Planning</div>
+        <div class="resp-desc">Create measurable development plans. Each rep should have a written 90-day plan with specific skills, behaviors, and outcomes. Review monthly.</div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <div class="callout-title">✅ Coaching Principle</div>
+      Coach <strong>behaviors and skills</strong>, not outcomes. Reps don't directly control whether a deal closes — but they do control discovery quality, follow-up cadence, and qualification rigor. Coach those.
+    </div>
+  </section>
+
+  <!-- ========== CULTURE ========== -->
+  <section class="panel" id="culture">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Culture = the <strong>worst behavior you tolerate</strong>. Set the bar with your standards</li>
+        <li>Recognition is free and powerful — use it deliberately and publicly</li>
+        <li>Make performance <strong>visible</strong> so the team can self-correct</li>
+        <li>Hold reps accountable to commitments, not just outcomes</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">🏆 Build a High-Accountability Culture</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Create ownership, urgency, and pride across the team.</p>
+
+    <div class="resp-list">
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">1</span>Standards</div>
+        <div class="resp-desc">Set and reinforce expectations consistently. Document the standards (activity, hygiene, response time) and reinforce them every single week — drift sets in fast.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">2</span>Recognition</div>
+        <div class="resp-desc">Celebrate wins and execution publicly. Recognize behaviors you want to repeat — great discovery, persistence, peer help — not just closed-won deals.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">3</span>Ownership</div>
+        <div class="resp-desc">Encourage accountability and urgency. Reps own their numbers and their process. Coach with high care; hold the line with high standards.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">4</span>Performance Visibility</div>
+        <div class="resp-desc">Create transparency into KPIs and metrics. Use shared dashboards. Make leaderboards, attainment, and pipeline coverage visible to the whole team.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 Tip</div>
+      The fastest way to lift a team's culture is to publicly recognize the right behaviors and privately address the wrong ones. Praise in the team channel, coach 1-on-1.
+    </div>
+  </section>
+
+  <!-- ========== FORECASTING ========== -->
+  <section class="panel" id="forecasting">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Your forecast is your <strong>credibility currency</strong> with leadership — protect it</li>
+        <li>Surface risks <strong>early</strong>, not late. Bad news travels best when fresh</li>
+        <li>Look for trends, not just totals — conversion shifts are leading indicators</li>
+        <li>Build a tight executive narrative every cycle: <em>where we are, what's at risk, what we're doing</em></li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">📊 Forecasting and Strategic Visibility</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Improve predictability of revenue and the quality of executive communication.</p>
+
+    <div class="resp-list">
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">1</span>Forecast Accuracy</div>
+        <div class="resp-desc">Maintain reliable revenue forecasting. Use a consistent methodology across the team. Inspect commit/best-case/upside categories with rep-level rigor.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">2</span>Risk Identification</div>
+        <div class="resp-desc">Identify risks before targets are impacted. Look at slipped close dates, stalled deals, and weak next steps. Flag risk in the forecast — and have a mitigation plan.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">3</span>Executive Communication</div>
+        <div class="resp-desc">Communicate insights and action plans upward. Lead with the metric, then the story, then the ask. Don't just report numbers — interpret them.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">4</span>Trend Analysis</div>
+        <div class="resp-desc">Analyze conversion and performance trends. Track stage-to-stage conversion, average sales cycle, and win-rate trends. Trends reveal what totals can't.</div>
+      </div>
+    </div>
+
+    <h3 class="subsection">📐 Forecast Health Heuristics</h3>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="card-icon">📈</span>
+        <div class="card-title">4× Pipeline Coverage</div>
+        <div class="card-desc">Total qualified pipeline should be at least 4× monthly target across all stages.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">⏰</span>
+        <div class="card-title">Aging Deals Flagged</div>
+        <div class="card-desc">Any deal sitting in-stage longer than the average cycle = automatic risk.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <div class="card-title">Commit ≤ 90% Confidence</div>
+        <div class="card-desc">If you'd hesitate to bet money on it, it doesn't belong in commit.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section class="panel" id="process">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Clean CRM = clean forecast = clean strategy. There are no shortcuts here</li>
+        <li>Your job is to <strong>remove friction</strong> so reps spend more time selling</li>
+        <li>Reporting should drive action — kill metrics nobody acts on</li>
+        <li>Marketing, onboarding, and product partnerships <strong>multiply</strong> rep capacity</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">⚙️ Process Discipline &amp; Operational Excellence</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">Reduce friction and improve scalability of the sales motion.</p>
+
+    <div class="resp-list">
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">1</span>CRM Discipline</div>
+        <div class="resp-desc">Ensure clean and accurate CRM usage. Audit stage hygiene, required fields, and notes weekly. Coach toward "if it isn't in CRM, it didn't happen."</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">2</span>Workflow Optimization</div>
+        <div class="resp-desc">Reduce friction and improve efficiency. Identify the top 3 things that slow your reps down each quarter and remove or automate them.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">3</span>Reporting</div>
+        <div class="resp-desc">Maintain reporting and KPI visibility. Standardize the dashboards your team lives in. Every metric should drive a behavior, decision, or conversation.</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-name"><span class="num">4</span>Cross-functional Coordination</div>
+        <div class="resp-desc">Work with onboarding, marketing, and product. Be the voice of the field — surface trends, escalate friction, and partner on solutions.</div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">⚠️ Anti-pattern</div>
+      Don't accumulate process for its own sake. Every required field, dashboard, or meeting should justify its weight in rep selling time. Audit annually — kill what isn't earning its place.
+    </div>
+  </section>
+
+  <!-- ========== DAILY ========== -->
+  <section class="panel" id="daily">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Your day should start with <strong>pipeline inspection</strong> and end with a recognition moment</li>
+        <li>Live coaching beats scheduled coaching — <strong>be in the trenches</strong></li>
+        <li>Every day you don't reinforce standards is a day they decay</li>
+        <li>If a rep needs help, they shouldn't have to wait for the 1-on-1</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">☀️ Daily Action Items</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">The non-negotiable rhythm of every Team Lead's day.</p>
+
+    <div class="cadence-summary">
+      <div class="cad-stat">
+        <div class="num">6</div>
+        <div class="label">Daily Actions</div>
+        <div class="sub">Run these every working day</div>
+      </div>
+      <div class="cad-stat">
+        <div class="num">~60–90<span style="font-size:1rem;font-weight:600">min</span></div>
+        <div class="label">Total Time</div>
+        <div class="sub">Block it on your calendar</div>
+      </div>
+      <div class="cad-stat">
+        <div class="num">100%</div>
+        <div class="label">Visibility</div>
+        <div class="sub">No surprises by week's end</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="cadence-card" data-cad="daily">
+        <div class="cad-icon">🔍</div>
+        <div class="cad-content">
+          <div class="cad-title">Inspect pipeline health</div>
+          <div class="cad-purpose">Identify risks and stalled deals early.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="daily">
+        <div class="cad-icon">📞</div>
+        <div class="cad-content">
+          <div class="cad-title">Monitor rep activity</div>
+          <div class="cad-purpose">Ensure pipeline generation consistency.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="daily">
+        <div class="cad-icon">⏱️</div>
+        <div class="cad-content">
+          <div class="cad-title">Review follow-up discipline</div>
+          <div class="cad-purpose">Maintain urgency and responsiveness.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="daily">
+        <div class="cad-icon">🎤</div>
+        <div class="cad-content">
+          <div class="cad-title">Provide live coaching</div>
+          <div class="cad-purpose">Improve rep execution in real-time.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="daily">
+        <div class="cad-icon">🧹</div>
+        <div class="cad-content">
+          <div class="cad-title">Review CRM hygiene</div>
+          <div class="cad-purpose">Maintain forecast and operational accuracy.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="daily">
+        <div class="cad-icon">🎉</div>
+        <div class="cad-content">
+          <div class="cad-title">Recognize wins and reinforce standards</div>
+          <div class="cad-purpose">Maintain culture and accountability.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <div class="callout-title">✅ Daily Anchor</div>
+      Open the day with a 15-minute pipeline scan. Close the day with one specific recognition. The bookends matter.
+    </div>
+  </section>
+
+  <!-- ========== WEEKLY ========== -->
+  <section class="panel" id="weekly">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li><strong>1-on-1s and forecast reviews</strong> are the heartbeat of the week — protect them fiercely</li>
+        <li>Team meetings should drive <strong>alignment</strong>, not just status updates</li>
+        <li>Build in <strong>structured training</strong> — improvement compounds with reps</li>
+        <li>Weekly process audits prevent monthly fire drills</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">📅 Weekly Action Items</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">The recurring weekly rhythm that drives consistency and improvement.</p>
+
+    <div class="cadence-summary">
+      <div class="cad-stat">
+        <div class="num">5</div>
+        <div class="label">Weekly Rituals</div>
+        <div class="sub">Same time, same structure, every week</div>
+      </div>
+      <div class="cad-stat">
+        <div class="num">1×</div>
+        <div class="label">Per Rep, Per Week</div>
+        <div class="sub">Minimum 1-on-1 cadence</div>
+      </div>
+      <div class="cad-stat">
+        <div class="num">📈</div>
+        <div class="label">Forecast Cycle</div>
+        <div class="sub">Always same day, always disciplined</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="cadence-card" data-cad="weekly">
+        <div class="cad-icon">🤝</div>
+        <div class="cad-content">
+          <div class="cad-title">Run structured 1-on-1s</div>
+          <div class="cad-purpose">Coach reps and review pipeline.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="weekly">
+        <div class="cad-icon">👥</div>
+        <div class="cad-content">
+          <div class="cad-title">Conduct team meeting</div>
+          <div class="cad-purpose">Align team on priorities and strategy.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="weekly">
+        <div class="cad-icon">📊</div>
+        <div class="cad-content">
+          <div class="cad-title">Deep forecast review</div>
+          <div class="cad-purpose">Validate forecast and identify risks.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="weekly">
+        <div class="cad-icon">🎓</div>
+        <div class="cad-content">
+          <div class="cad-title">Run training sessions</div>
+          <div class="cad-purpose">Improve sales competencies.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="weekly">
+        <div class="cad-icon">🛡️</div>
+        <div class="cad-content">
+          <div class="cad-title">Audit CRM/process adherence</div>
+          <div class="cad-purpose">Prevent operational slippage.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection">🤝 1-on-1 Recommended Structure</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-icon">💭</div>
+        <div class="step-title">Personal check-in</div>
+        <div class="step-desc">~5 min</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-icon">📈</div>
+        <div class="step-title">Pipeline &amp; forecast</div>
+        <div class="step-desc">~10 min</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-icon">🧠</div>
+        <div class="step-title">Coaching focus</div>
+        <div class="step-desc">~10 min</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-icon">📝</div>
+        <div class="step-title">Commits &amp; next steps</div>
+        <div class="step-desc">~5 min</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MONTHLY ========== -->
+  <section class="panel" id="monthly">
+    <div class="quick-summary">
+      <h3>Quick Summary</h3>
+      <ul>
+        <li>Monthly = the time you <strong>step out of the day-to-day</strong> and look at the whole picture</li>
+        <li>Strategic reviews drive the next quarter's plays — don't skip them</li>
+        <li>Always be <strong>thinking 90 days ahead</strong> on talent and capacity</li>
+        <li>This is when you <em>change the system</em>, not just run it</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">🗓️ Monthly Action Items</h2>
+    <p style="color: var(--text-muted); margin-bottom: 16px;">The strategic rhythm that compounds team performance over quarters and years.</p>
+
+    <div class="cadence-summary">
+      <div class="cad-stat">
+        <div class="num">5</div>
+        <div class="label">Monthly Reviews</div>
+        <div class="sub">Block half a day, minimum</div>
+      </div>
+      <div class="cad-stat">
+        <div class="num">90<span style="font-size:1rem;font-weight:600">d</span></div>
+        <div class="label">Forward Lens</div>
+        <div class="sub">Always plan a quarter out</div>
+      </div>
+      <div class="cad-stat">
+        <div class="num">∞</div>
+        <div class="label">Compounding Value</div>
+        <div class="sub">This is where leverage lives</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="cadence-card" data-cad="monthly">
+        <div class="cad-icon">📊</div>
+        <div class="cad-content">
+          <div class="cad-title">Strategic performance review</div>
+          <div class="cad-purpose">Analyze attainment and trends.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="monthly">
+        <div class="cad-icon">🌱</div>
+        <div class="cad-content">
+          <div class="cad-title">Rep development planning</div>
+          <div class="cad-purpose">Create growth and coaching plans.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="monthly">
+        <div class="cad-icon">⚙️</div>
+        <div class="cad-content">
+          <div class="cad-title">Process optimization review</div>
+          <div class="cad-purpose">Improve scalability and efficiency.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="monthly">
+        <div class="cad-icon">📤</div>
+        <div class="cad-content">
+          <div class="cad-title">Executive reporting</div>
+          <div class="cad-purpose">Communicate risks, wins, and strategy.</div>
+        </div>
+      </div>
+      <div class="cadence-card" data-cad="monthly">
+        <div class="cad-icon">🎯</div>
+        <div class="cad-content">
+          <div class="cad-title">Recruiting / talent review</div>
+          <div class="cad-purpose">Strengthen long-term team quality.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection">📤 Executive Reporting Template</h3>
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="card-icon">📍</span>
+        <div class="card-title">Where we are</div>
+        <div class="card-desc">Attainment vs target, key conversion metrics, pipeline coverage, headcount status.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚠️</span>
+        <div class="card-title">What's at risk</div>
+        <div class="card-desc">Forecast risks, capacity gaps, process bottlenecks, market shifts.</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🚀</span>
+        <div class="card-title">What we're doing</div>
+        <div class="card-desc">Specific plays, coaching focus, process changes, and asks of leadership.</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 Monthly Mindset</div>
+      Daily and weekly is about <em>running the system</em>. Monthly is about <em>improving the system</em>. If your monthly reviews don't change at least one thing about how the team operates, you're missing the point.
+    </div>
+  </section>
+
+</main>
+
+<div class="footer">
+  Sales Team Lead Playbook · v1.0 · For internal team-leadership reference
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      const id = t.getAttribute('data-tab');
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
